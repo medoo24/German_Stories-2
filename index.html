@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive German reading, vocabulary, grammar, flashcard and quiz lab for the text Multikulti.">
+  <meta name="theme-color" content="#173f4f">
+  <title>Multikulti | Deutsch Reading Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <button class="skip-link" id="skip-to-content" type="button">Skip to content</button>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Lesson map">
+      <div class="brand-panel">
+        <button class="brand" type="button" data-route="home" aria-label="Home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span><strong>Multikulti Lab</strong><small>Lesen · Wortschatz · Grammatik</small></span>
+        </button>
+        <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">×</button>
+      </div>
+      <nav id="course-nav" class="course-nav" aria-label="Course navigation"></nav>
+      <div class="sidebar-progress">
+        <div class="progress-copy"><span data-ui="visited">Visited modules</span><strong id="progress-label">1 / 12</strong></div>
+        <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+        <button class="text-button" id="reset-progress" type="button" data-ui="resetProgress">Reset progress</button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title"><span class="status-dot" aria-hidden="true"></span><span id="current-section-label">Start here</span></div>
+        <div class="topbar-actions">
+          <label class="search-box" for="site-search"><span aria-hidden="true">⌕</span><input id="site-search" type="search" autocomplete="off" placeholder="Search: Kühlschrank, Döner, gestern…"><kbd>/</kbd></label>
+          <div class="language-switch" id="language-switch" role="group" aria-label="Interface language"><button type="button" data-language="ar" aria-pressed="false">AR</button><button type="button" data-language="en" class="active" aria-pressed="true">EN</button></div>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Theme">◐</button>
+          <label class="voice-select-wrap" for="voice-select"><span data-ui="voice">Voice</span><select id="voice-select" aria-label="Choose German voice"><option>Loading voices…</option></select></label>
+          <label class="rate-control" for="speech-rate"><span data-ui="speed">Speed</span><select id="speech-rate" aria-label="Speech rate"><option value="0.72">0.72×</option><option value="0.84" selected>0.84×</option><option value="0.95">0.95×</option><option value="1.05">1.05×</option><option value="1.15">1.15×</option></select></label>
+          <button class="icon-button" id="stop-speech" type="button" aria-label="Stop and reset speech" title="إيقاف وإعادة للبداية">■</button>
+        </div>
+        <div class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></div>
+      </header>
+
+      <main id="main-content" tabindex="-1"><div id="app-content" aria-live="polite"></div></main>
+      <footer class="site-footer"><p><strong>Multikulti · Deutsch Reading Lab</strong> <span data-ui="offline">Works offline. Pronunciation uses German voices available in your browser or operating system.</span></p><button class="text-button" type="button" data-route="reference" data-ui="quickReference">Open quick reference</button></footer>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="content.js"></script>
+  <script src="translations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
